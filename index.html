@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C2C 2027 · Partner Training Plan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="header">
+  <div class="header-label">Training Plan · 2027</div>
+  <h1>KATHMANDU<br><span>COAST TO COAST</span></h1>
+  <div class="badge">⚡ Longest Day · Fit Athlete · First Multisport</div>
+  <div class="header-meta">
+    <div class="meta-pill"><strong>Race Day:</strong> 13 Feb 2027</div>
+    <div class="meta-pill"><strong>Distance:</strong> 243km in one day</div>
+    <div class="meta-pill"><strong>Background:</strong> Fit — new to multisport</div>
+    <div class="meta-pill"><strong>Knee Care:</strong> Included throughout</div>
+    <div class="meta-pill"><strong>Start:</strong> May 2026</div>
+  </div>
+</div>
+
+<div class="top-nav">
+  <button class="top-btn active" onclick="showView(this,'training')">📅 Weekly Plan</button>
+  <button class="top-btn gym-btn" onclick="showView(this,'gym')">🏋️ Gym Program</button>
+</div>
+
+<!-- TRAINING VIEW -->
+<div class="view active" id="view-training">
+  <div class="phase-nav">
+    <button class="phase-btn active" data-phase="1" onclick="showPhase(1)">Phase 1 · Foundation</button>
+    <button class="phase-btn" data-phase="2" onclick="showPhase(2)">Phase 2 · Build</button>
+    <button class="phase-btn" data-phase="3" onclick="showPhase(3)">Phase 3 · Race Specific</button>
+  </div>
+
+  <div class="phase-block active" id="phase-1">
+    <div class="phase-header">
+      <div>
+        <div class="phase-title" data-phase="1">Foundation</div>
+        <div class="phase-dates">MAY → JULY 2026 · 12 WEEKS</div>
+        <div class="phase-desc">Being fit is a real advantage — your engine exists. The work now is learning three completely new disciplines and building the specific durability C2C demands. Mountain running, kayaking, and multi-hour cycling all take time to adapt to. Two gym sessions per week. All cardio stays zone 2 — slow feels wrong but it's building the base that carries you for 14 hours.</div>
+      </div>
+    </div>
+    <div class="week-selector-label">Select Week</div>
+    <div class="week-grid" id="p1-chips"></div>
+    <div id="p1-content"></div>
+  </div>
+
+  <div class="phase-block" id="phase-2">
+    <div class="phase-header">
+      <div>
+        <div class="phase-title" data-phase="2">Build</div>
+        <div class="phase-dates">AUGUST → OCTOBER 2026 · 13 WEEKS</div>
+        <div class="phase-desc">Now the volume and intensity increase together. Bricks — riding straight into running — are the core session of this phase. Your body learns to keep moving when it wants to stop. Gym shifts to power loading. Recovery week every 4 weeks.</div>
+      </div>
+    </div>
+    <div class="week-selector-label">Select Week</div>
+    <div class="week-grid" id="p2-chips"></div>
+    <div id="p2-content"></div>
+  </div>
+
+  <div class="phase-block" id="phase-3">
+    <div class="phase-header">
+      <div>
+        <div class="phase-title" data-phase="3">Race Specific</div>
+        <div class="phase-dates">NOVEMBER 2026 → FEBRUARY 2027 · 14 WEEKS</div>
+        <div class="phase-desc">Full course simulations, pacing practice, and a structured taper. By now the disciplines feel natural — the focus shifts to executing them back-to-back under fatigue, managing nutrition over a full day, and arriving on the start line fresh. Gym drops to once a week then stops 3 weeks out.</div>
+      </div>
+    </div>
+    <div class="week-selector-label">Select Week</div>
+    <div class="week-grid" id="p3-chips"></div>
+    <div id="p3-content"></div>
+  </div>
+</div>
+
+<!-- GYM VIEW -->
+<div class="view" id="view-gym">
+  <div class="gym-title">GYM PROGRAM</div>
+  <div class="gym-sub">Commercial gym. Two sessions per week through Phases 1–2, one combined session in Phase 3, stopping completely 3 weeks before race day. Every session opens with knee work — non-negotiable from the first session to the last.</div>
+
+  <div class="gym-phase-nav">
+    <button class="gym-phase-btn active" onclick="showGymPhase(this,'g1')">Phase 1 — Knee Rehab &amp; Base</button>
+    <button class="gym-phase-btn" onclick="showGymPhase(this,'g2')">Phase 2 — Power &amp; Strength</button>
+    <button class="gym-phase-btn" onclick="showGymPhase(this,'g3')">Phase 3 — Maintenance</button>
+  </div>
+
+  <!-- GYM PHASE 1 -->
+  <div class="gym-phase active" id="gym-g1">
+    <div class="gym-phase-label">May → July · Monday = Session A · Thursday = Session B</div>
+    <div class="note-box gold">
+      <strong>Why gym matters for C2C:</strong> Being fit doesn't protect your knees from 195km of cycling and 32km of mountain running in a single day. Phase 1 gym builds the specific resilience — VMO strength, glute activation, rotational core — that stops the body breaking down in the back half of the race. Session A targets the lower body and knees. Session B builds the pulling strength needed for 70km of kayaking.
+    </div>
+    <div class="sessions-grid">
+      <div class="session-card">
+        <div class="session-hdr">
+          <div><div class="session-name">Session A</div><div class="session-focus">Knee Rehab · Lower Body · Core</div></div>
+          <div class="session-dur">60 min</div>
+        </div>
+        <div class="session-body"><div class="ex-list">
+          <div class="ex-divider">Warm-up · 8 min</div>
+          <div class="ex-item"><div class="ex-name">Bike erg or rowing machine<small>Easy — loosen hips, knees, ankles</small></div><div class="ex-sets">8 min</div></div>
+          <div class="ex-divider">Knee Protocol · 20 min</div>
+          <div class="ex-item"><div class="ex-name">Terminal knee extensions (TKE)<small>Band around rack — feel the VMO fire, not pain</small></div><div class="ex-sets">3 × 15 each</div></div>
+          <div class="ex-item"><div class="ex-name">Single-leg press<small>Light load, full range, 3-sec descent</small></div><div class="ex-sets">3 × 12 each</div></div>
+          <div class="ex-item"><div class="ex-name">Step-ups onto 40–50cm box<small>Drive through heel, control the descent fully</small></div><div class="ex-sets">3 × 12 each</div></div>
+          <div class="ex-item"><div class="ex-name">Wall sit<small>90° hold — isometric VMO load</small></div><div class="ex-sets">3 × 45 sec</div></div>
+          <div class="ex-divider">Glutes &amp; Hips · 15 min</div>
+          <div class="ex-item"><div class="ex-name">Barbell glute bridge<small>Feet flat, pause at top, drive hips fully</small></div><div class="ex-sets">3 × 15</div></div>
+          <div class="ex-item"><div class="ex-name">Clamshells with mini-band<small>Side-lying, band above knees</small></div><div class="ex-sets">3 × 20 each</div></div>
+          <div class="ex-item"><div class="ex-name">Lateral band walks<small>Stay low, controlled steps</small></div><div class="ex-sets">3 × 20 each way</div></div>
+          <div class="ex-divider">Core · 10 min</div>
+          <div class="ex-item"><div class="ex-name">Dead bug<small>Lower back stays glued to floor throughout</small></div><div class="ex-sets">3 × 10 each</div></div>
+          <div class="ex-item"><div class="ex-name">Plank<small>Elbows, neutral spine</small></div><div class="ex-sets">3 × 40 sec</div></div>
+          <div class="ex-item"><div class="ex-name">Pallof press<small>Cable machine, resist rotation</small></div><div class="ex-sets">3 × 12 each</div></div>
+        </div></div>
+      </div>
+      <div class="session-card">
+        <div class="session-hdr">
+          <div><div class="session-name">Session B</div><div class="session-focus">Upper Body · Paddle Prep · Core</div></div>
+          <div class="session-dur">60 min</div>
+        </div>
+        <div class="session-body"><div class="ex-list">
+          <div class="ex-divider">Warm-up · 8 min</div>
+          <div class="ex-item"><div class="ex-name">Rowing machine<small>The pull pattern here directly mirrors a kayak stroke — focus on driving the elbows back</small></div><div class="ex-sets">8 min</div></div>
+          <div class="ex-divider">Pull / Paddle Strength · 20 min</div>
+          <div class="ex-item"><div class="ex-name">Lat pulldown<small>Wide grip, drive elbows down to ribs</small></div><div class="ex-sets">4 × 12</div></div>
+          <div class="ex-item"><div class="ex-name">Seated cable row<small>Neutral grip, squeeze shoulder blades at end</small></div><div class="ex-sets">3 × 12</div></div>
+          <div class="ex-item"><div class="ex-name">Single-arm dumbbell row<small>Support on bench, full extension at bottom</small></div><div class="ex-sets">3 × 12 each</div></div>
+          <div class="ex-item"><div class="ex-name">Face pulls<small>Cable, elbows high — rotator cuff health for 70km of paddling</small></div><div class="ex-sets">3 × 15</div></div>
+          <div class="ex-divider">Push / Shoulder · 12 min</div>
+          <div class="ex-item"><div class="ex-name">Dumbbell shoulder press<small>Seated, controlled tempo</small></div><div class="ex-sets">3 × 12</div></div>
+          <div class="ex-item"><div class="ex-name">Push-ups<small>Full range, pause at bottom</small></div><div class="ex-sets">3 × 15</div></div>
+          <div class="ex-divider">Rotational Core · 12 min</div>
+          <div class="ex-item"><div class="ex-name">Cable woodchop<small>Low to high rotation — this is the exact movement pattern of a paddle stroke</small></div><div class="ex-sets">3 × 12 each</div></div>
+          <div class="ex-item"><div class="ex-name">Side plank<small>Elbow, stack feet</small></div><div class="ex-sets">3 × 35 sec each</div></div>
+          <div class="ex-item"><div class="ex-name">Hollow body hold<small>Arms extended, lower back pressed down</small></div><div class="ex-sets">3 × 30 sec</div></div>
+        </div></div>
+      </div>
+    </div>
+    <div class="note-box teal"><strong>Scheduling:</strong> Session A Monday, Session B Thursday — keeps weekends free for the long ride and long run. Never gym the day before a long session.</div>
+  </div>
+
+  <!-- GYM PHASE 2 -->
+  <div class="gym-phase" id="gym-g2">
+    <div class="gym-phase-label">August → October · Monday = Session A · Thursday = Session B · No new loading from Week 9</div>
+    <div class="note-box gold">
+      <strong>Shift to power:</strong> The knees are resilient now. Load them for force output. Bulgarian split squats, heavy hip thrusts, and weighted pull-ups translate directly to faster bike splits and a strong paddle under sustained fatigue. Add 2.5–5kg every 2–3 weeks while movement quality holds.
+    </div>
+    <div class="sessions-grid">
+      <div class="session-card">
+        <div class="session-hdr">
+          <div><div class="session-name">Session A</div><div class="session-focus">Lower Body Power · Knee Maintenance</div></div>
+          <div class="session-dur">70 min</div>
+        </div>
+        <div class="session-body"><div class="ex-list">
+          <div class="ex-divider">Warm-up · 8 min</div>
+          <div class="ex-item"><div class="ex-name">Bike erg 3 min + TKE<small>2 × 12 TKE each side before loading knees</small></div><div class="ex-sets">8 min</div></div>
+          <div class="ex-divider">Main Lifts · 25 min</div>
+          <div class="ex-item"><div class="ex-name">Bulgarian split squat<small>Rear foot elevated, barbell or dumbbells — primary knee strength driver</small></div><div class="ex-sets">4 × 8 each</div></div>
+          <div class="ex-item"><div class="ex-name">Single-leg Romanian deadlift<small>Dumbbell, hinge not squat, feel the hamstring load</small></div><div class="ex-sets">3 × 10 each</div></div>
+          <div class="ex-item"><div class="ex-name">Step-up with knee drive<small>Weighted vest or dumbbells, drive knee above hip at top</small></div><div class="ex-sets">3 × 10 each</div></div>
+          <div class="ex-divider">Glutes · 15 min</div>
+          <div class="ex-item"><div class="ex-name">Barbell hip thrust<small>Go heavy — your glutes are the engine for 195km of cycling</small></div><div class="ex-sets">4 × 12</div></div>
+          <div class="ex-item"><div class="ex-name">Cable pull-through<small>Hip hinge pattern, glute drive at top</small></div><div class="ex-sets">3 × 15</div></div>
+          <div class="ex-divider">Knee Maintenance · Always</div>
+          <div class="ex-item"><div class="ex-name">TKE — every session<small>Non-negotiable all through Phase 2</small></div><div class="ex-sets">2 × 15 each</div></div>
+          <div class="ex-item"><div class="ex-name">Leg extension (light)<small>Full range, no pain — VMO isolation</small></div><div class="ex-sets">2 × 15</div></div>
+          <div class="ex-divider">Core · 8 min</div>
+          <div class="ex-item"><div class="ex-name">Plank variations<small>Standard / side / RKC — 40 sec each</small></div><div class="ex-sets">3 sets</div></div>
+        </div></div>
+      </div>
+      <div class="session-card">
+        <div class="session-hdr">
+          <div><div class="session-name">Session B</div><div class="session-focus">Pull Power · Rotational Core · Shoulders</div></div>
+          <div class="session-dur">70 min</div>
+        </div>
+        <div class="session-body"><div class="ex-list">
+          <div class="ex-divider">Warm-up · 10 min</div>
+          <div class="ex-item"><div class="ex-name">Rowing machine intervals<small>4 × 1 min hard / 1 min easy — builds paddle endurance base</small></div><div class="ex-sets">10 min</div></div>
+          <div class="ex-divider">Pull Strength · 22 min</div>
+          <div class="ex-item"><div class="ex-name">Weighted pull-ups or assisted<small>Full hang, chin clears bar — build toward bodyweight</small></div><div class="ex-sets">4 × 6–8</div></div>
+          <div class="ex-item"><div class="ex-name">Bent-over barbell row<small>Hinge 45°, pull to lower chest</small></div><div class="ex-sets">4 × 10</div></div>
+          <div class="ex-item"><div class="ex-name">Face pulls<small>Elbows high, external rotation — shoulder longevity</small></div><div class="ex-sets">3 × 15</div></div>
+          <div class="ex-divider">Shoulder / Push · 12 min</div>
+          <div class="ex-item"><div class="ex-name">Arnold press<small>Dumbbell, rotate on the way up</small></div><div class="ex-sets">3 × 10</div></div>
+          <div class="ex-item"><div class="ex-name">Incline dumbbell press</div><div class="ex-sets">3 × 10</div></div>
+          <div class="ex-divider">Rotational Core · 12 min</div>
+          <div class="ex-item"><div class="ex-name">Cable woodchop (low to high)<small>Hip rotation — trains the exact muscles that drive the paddle</small></div><div class="ex-sets">4 × 12 each</div></div>
+          <div class="ex-item"><div class="ex-name">Landmine rotation<small>Barbell in corner, heavy arc sweep</small></div><div class="ex-sets">3 × 10 each</div></div>
+          <div class="ex-item"><div class="ex-name">Copenhagen plank<small>Top leg on bench — adductor strength</small></div><div class="ex-sets">3 × 25 sec each</div></div>
+        </div></div>
+      </div>
+    </div>
+    <div class="note-box purple"><strong>Recovery weeks:</strong> Drop to 2 sets per exercise, keep the same weights. From Week 9 — no new PBs. Maintain what you've built and protect the body for the cardio volume ahead.</div>
+  </div>
+
+  <!-- GYM PHASE 3 -->
+  <div class="gym-phase" id="gym-g3">
+    <div class="gym-phase-label">November → January · Wednesday only · Stop completely from 20 Jan</div>
+    <div class="note-box gold">
+      <strong>Hold what you've built:</strong> One combined session per week on Wednesdays. The goal is to keep knees primed and strength maintained through peak training load. All gym stops 3 weeks out — muscles need 10–14 days to clear residual fatigue before race day.
+    </div>
+    <div class="sessions-grid">
+      <div class="session-card">
+        <div class="session-hdr">
+          <div><div class="session-name">Combined</div><div class="session-focus">Full Body Maintenance · Wednesdays Only</div></div>
+          <div class="session-dur">50 min</div>
+        </div>
+        <div class="session-body"><div class="ex-list">
+          <div class="ex-divider">Warm-up · 6 min</div>
+          <div class="ex-item"><div class="ex-name">Bike erg + TKE<small>3 min easy + 1 × 12 TKE each leg</small></div><div class="ex-sets">6 min</div></div>
+          <div class="ex-divider">Lower Body · 15 min</div>
+          <div class="ex-item"><div class="ex-name">Bulgarian split squat<small>Moderate weight — maintain, never max out</small></div><div class="ex-sets">2 × 8 each</div></div>
+          <div class="ex-item"><div class="ex-name">Barbell hip thrust</div><div class="ex-sets">2 × 12</div></div>
+          <div class="ex-item"><div class="ex-name">TKE — every session, always</div><div class="ex-sets">2 × 15 each</div></div>
+          <div class="ex-divider">Upper / Pull · 15 min</div>
+          <div class="ex-item"><div class="ex-name">Pull-ups or lat pulldown<small>Maintain pulling strength for the 70km kayak</small></div><div class="ex-sets">3 × 8</div></div>
+          <div class="ex-item"><div class="ex-name">Seated cable row</div><div class="ex-sets">2 × 12</div></div>
+          <div class="ex-item"><div class="ex-name">Face pulls</div><div class="ex-sets">2 × 15</div></div>
+          <div class="ex-divider">Core · 10 min</div>
+          <div class="ex-item"><div class="ex-name">Plank</div><div class="ex-sets">3 × 40 sec</div></div>
+          <div class="ex-item"><div class="ex-name">Cable woodchop<small>Keep the rotational pattern sharp</small></div><div class="ex-sets">2 × 10 each</div></div>
+        </div></div>
+      </div>
+      <div class="session-card">
+        <div class="session-hdr">
+          <div><div class="session-name">From 20 Jan</div><div class="session-focus">Home Only · Knee Activation · No Gym</div></div>
+          <div class="session-dur">15 min</div>
+        </div>
+        <div class="session-body">
+          <div class="ex-list">
+            <div class="ex-divider">Every Other Day at Home</div>
+            <div class="ex-item"><div class="ex-name">TKE with resistance band<small>Band to door frame — keep VMO primed</small></div><div class="ex-sets">2 × 15 each</div></div>
+            <div class="ex-item"><div class="ex-name">Bodyweight glute bridges<small>Before every ride and run in the taper</small></div><div class="ex-sets">2 × 20</div></div>
+            <div class="ex-item"><div class="ex-name">Clamshells with band</div><div class="ex-sets">2 × 15 each</div></div>
+            <div class="ex-divider">Race Week</div>
+            <div class="ex-item"><div class="ex-name">Nothing<small>The strength is built. It's there. Rest.</small></div><div class="ex-sets">—</div></div>
+          </div>
+          <div class="note-box purple" style="margin-top:16px;">
+            <strong>Why stop:</strong> Lifting creates micro-damage that takes 10–14 days to fully clear. Gym in the final 2 weeks puts fatigue in your legs for race day. Trust the nine months of work you've done.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
