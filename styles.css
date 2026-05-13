@@ -380,6 +380,76 @@ body::before {
 .note-box.teal { background: rgba(45,212,191,0.04); border: 1px solid rgba(45,212,191,0.18); }
 .note-box.teal strong { color: var(--teal); }
 
+/* ── ZONE REFERENCE ── */
+.zone-ref {
+  background: rgba(25,22,36,0.6);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+}
+.zone-ref-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.zone-grid { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.zone-pill {
+  display: grid;
+  grid-template-columns: 28px 100px 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 3px;
+  font-size: 12px;
+}
+.zone-num { font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 700; }
+.zone-name { font-weight: 600; }
+.zone-desc { color: var(--muted); font-size: 11px; }
+.zone-pill.z1 { background: rgba(100,116,139,0.12); border: 1px solid rgba(100,116,139,0.2); }
+.zone-pill.z1 .zone-num { color: #94a3b8; }
+.zone-pill.z1 .zone-name { color: #94a3b8; }
+.zone-pill.z2 { background: rgba(34,197,94,0.08); border: 1px solid rgba(34,197,94,0.2); }
+.zone-pill.z2 .zone-num { color: #4ade80; }
+.zone-pill.z2 .zone-name { color: #4ade80; }
+.zone-pill.z3 { background: rgba(234,179,8,0.08); border: 1px solid rgba(234,179,8,0.2); }
+.zone-pill.z3 .zone-num { color: #facc15; }
+.zone-pill.z3 .zone-name { color: #facc15; }
+.zone-pill.z4 { background: rgba(249,115,22,0.08); border: 1px solid rgba(249,115,22,0.2); }
+.zone-pill.z4 .zone-num { color: #fb923c; }
+.zone-pill.z4 .zone-name { color: #fb923c; }
+.zone-pill.z5 { background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.2); }
+.zone-pill.z5 .zone-num { color: #f87171; }
+.zone-pill.z5 .zone-name { color: #f87171; }
+.zone-note {
+  font-size: 11px;
+  color: var(--muted);
+  font-style: italic;
+  line-height: 1.5;
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+  margin-top: 4px;
+}
+
+/* ── DAY ZONE TAGS ── */
+.day-zones { display: flex; gap: 4px; margin: 5px 0; flex-wrap: wrap; }
+.ztag {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 2px;
+  letter-spacing: 1px;
+}
+.ztag.z1 { background: rgba(100,116,139,0.15); color: #94a3b8; border: 1px solid rgba(100,116,139,0.3); }
+.ztag.z2 { background: rgba(34,197,94,0.1);   color: #4ade80; border: 1px solid rgba(34,197,94,0.3); }
+.ztag.z3 { background: rgba(234,179,8,0.1);   color: #facc15; border: 1px solid rgba(234,179,8,0.3); }
+.ztag.z4 { background: rgba(249,115,22,0.1);  color: #fb923c; border: 1px solid rgba(249,115,22,0.3); }
+.ztag.z5 { background: rgba(239,68,68,0.1);   color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+
 /* ── SCROLLBAR ── */
 ::-webkit-scrollbar { width: 4px; height: 4px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
