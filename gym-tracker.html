@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gym Program · C2C 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0a14;--surface:#13101c;--border:#2a2040;--accent:#c084fc;--gold:#fbbf24;--teal:#2dd4bf;--text:#f0eaf8;--muted:#6b5f85;--phase1:#c084fc;--phase2:#f472b6;--phase3:#818cf8;--green:#4ade80}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+.header{padding:28px 28px 18px;border-bottom:1px solid var(--border);display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.header-eyebrow{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin-bottom:6px}
+.header h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,5vw,48px);line-height:1;letter-spacing:2px;color:var(--gold)}
+.header-pills{display:flex;gap:6px;flex-wrap:wrap;align-self:flex-end;padding-bottom:2px}
+.header-pill{font-family:'DM Mono',monospace;font-size:10px;padding:4px 10px;border:1px solid var(--border);border-radius:2px;color:var(--muted)}
+.top-nav{display:flex;border-bottom:1px solid var(--border);background:var(--surface)}
+.top-btn{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:12px 20px;background:none;border:none;border-bottom:2px solid transparent;color:var(--muted);cursor:pointer;transition:all .2s;white-space:nowrap}
+.top-btn:hover{color:var(--text)}
+.top-btn.active{color:var(--gold);border-bottom-color:var(--gold)}
+.top-btn.prog-active{color:var(--green);border-bottom-color:var(--green)}
+.view{display:none;padding:20px 28px}
+.view.active{display:block}
+.phase-nav{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+.phase-btn{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:7px 14px;background:none;border:1px solid var(--border);color:var(--muted);cursor:pointer;border-radius:2px;transition:all .15s}
+.phase-btn:hover{color:var(--text);border-color:var(--muted)}
+.phase-btn.active{color:var(--gold);border-color:var(--gold);background:rgba(251,191,36,0.05)}
+.gym-phase{display:none}
+.gym-phase.active{display:block}
+.phase-meta{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:14px;padding:10px 14px;background:rgba(42,32,64,0.3);border-radius:2px;border-left:2px solid var(--gold)}
+.sessions-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-bottom:16px}
+.session-card{background:var(--surface);border:1px solid var(--border);border-radius:4px;overflow:hidden}
+.session-hdr{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:rgba(42,32,64,0.25)}
+.session-name{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:1px;color:var(--gold)}
+.session-focus{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:1px}
+.session-dur{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);padding:2px 7px;border:1px solid var(--border);border-radius:2px;white-space:nowrap;flex-shrink:0}
+.session-body{padding:10px 16px}
+.section-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;padding:8px 0 5px;border-top:1px solid var(--border);margin-top:2px}
+.section-label:first-child{border-top:none;padding-top:0}
+.ex-row{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid rgba(42,32,64,0.35)}
+.ex-row:last-child{border-bottom:none}
+.ex-left{flex:1;min-width:0}
+.ex-name{font-size:13px;color:var(--text);line-height:1.3}
+.ex-note{font-size:11px;color:var(--muted);font-style:italic;margin-top:1px}
+.ex-right{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex-shrink:0;width:90px}
+.ex-sets{font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);white-space:nowrap}
+.weight-pill{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 8px;background:rgba(42,32,64,0.7);border:1px solid var(--border);border-radius:4px;cursor:pointer;width:100%;justify-content:center;transition:border-color .15s}
+.weight-pill:hover{border-color:var(--muted)}
+.weight-pill.has-value{border-color:rgba(74,222,128,0.35);background:rgba(74,222,128,0.05)}
+.weight-pill.editing{border-color:rgba(251,191,36,0.6);background:rgba(42,32,64,0.9)}
+.pill-label{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);white-space:nowrap}
+.weight-pill.has-value .pill-label{color:var(--green)}
+.pill-input{width:36px;font-family:'DM Mono',monospace;font-size:11px;background:transparent;border:none;color:var(--text);text-align:center;outline:none;padding:0;display:none}
+.weight-pill.editing .pill-input{display:block}
+.weight-pill.editing .pill-label{display:none}
+.pill-unit{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted)}
+.weight-pill.editing .pill-unit{display:block}
+.weight-pill:not(.editing) .pill-unit{display:none}
+.hint-box{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);padding:8px 12px;background:rgba(45,212,191,0.04);border:1px solid rgba(45,212,191,0.14);border-radius:2px;margin-bottom:14px}
+.hint-box strong{color:var(--teal)}
+.prog-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px}
+.prog-heading{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--green);letter-spacing:1px}
+.clear-btn{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;padding:6px 12px;background:none;border:1px solid rgba(228,75,74,0.3);color:rgba(228,75,74,0.6);cursor:pointer;border-radius:2px;text-transform:uppercase}
+.clear-btn:hover{border-color:#e24b4a;color:#e24b4a}
+.filter-row{display:flex;gap:5px;margin-bottom:16px;flex-wrap:wrap}
+.filter-btn{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;padding:5px 11px;background:var(--surface);border:1px solid var(--border);color:var(--muted);cursor:pointer;border-radius:2px;text-transform:uppercase}
+.filter-btn.active{border-color:var(--green);color:var(--green);background:rgba(74,222,128,0.04)}
+.empty-state{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);text-align:center;padding:48px 24px;border:1px dashed var(--border);border-radius:4px;line-height:1.8}
+.prog-list{display:flex;flex-direction:column;gap:10px}
+.prog-card{background:var(--surface);border:1px solid var(--border);border-radius:4px;overflow:hidden}
+.prog-card-top{padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--border);background:rgba(42,32,64,0.2)}
+.prog-ex-name{font-size:13px;color:var(--text);font-weight:500}
+.prog-ex-meta{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);margin-top:2px}
+.prog-best-val{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--green);line-height:1;text-align:right}
+.prog-count{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);margin-top:1px;text-align:right}
+.prog-entries{padding:10px 14px;display:flex;flex-direction:column;gap:5px}
+.prog-entry{display:flex;align-items:center;gap:8px}
+.pe-date{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);min-width:72px}
+.pe-kg{font-family:'DM Mono',monospace;font-size:11px;color:var(--gold);min-width:44px}
+.pe-bar-track{flex:1;height:4px;background:rgba(42,32,64,0.6);border-radius:2px;overflow:hidden}
+.pe-bar-fill{height:100%;border-radius:2px;background:var(--gold)}
+.pe-bar-fill.pb{background:var(--green)}
+.pe-pb{font-family:'DM Mono',monospace;font-size:9px;color:var(--green);border:1px solid rgba(74,222,128,0.3);padding:1px 5px;border-radius:2px}
+.pe-spacer{width:26px}
+::-webkit-scrollbar{width:3px;height:3px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+@media(max-width:600px){.header,.view{padding-left:16px;padding-right:16px}.sessions-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <div class="header-eyebrow">C2C 2027 · Training Plan</div>
+    <h1>GYM PROGRAM</h1>
+  </div>
+  <div class="header-pills">
+    <div class="header-pill">Race Day: 13 Feb 2027</div>
+    <div class="header-pill">3 Phases · 39 Weeks</div>
+  </div>
+</div>
+
+<div class="top-nav">
+  <button class="top-btn active" onclick="showView(this,'gym','active')">Sessions</button>
+  <button class="top-btn" onclick="showView(this,'progress','prog-active')">Progression</button>
+</div>
+
+<div class="view active" id="view-gym">
+  <div class="phase-nav">
+    <button class="phase-btn active" onclick="showPhase(this,'g1')">Phase 1 — Base</button>
+    <button class="phase-btn" onclick="showPhase(this,'g2')">Phase 2 — Power</button>
+    <button class="phase-btn" onclick="showPhase(this,'g3')">Phase 3 — Maintain</button>
+  </div>
+  <div class="gym-phase active" id="gym-g1">
+    <div class="phase-meta">May → July &nbsp;·&nbsp; Session A = Mon &nbsp;·&nbsp; Session B = Thu</div>
+    <div class="hint-box"><strong>Tip:</strong> Tap the pill to enter a weight. Press Enter to save.</div>
+    <div class="sessions-grid" id="g1-sessions"></div>
+  </div>
+  <div class="gym-phase" id="gym-g2">
+    <div class="phase-meta">August → October &nbsp;·&nbsp; Session A = Mon &nbsp;·&nbsp; Session B = Thu &nbsp;·&nbsp; No new loading from Week 9</div>
+    <div class="hint-box"><strong>Tip:</strong> Add 2.5–5kg every 2–3 weeks. Stop increasing from Week 9.</div>
+    <div class="sessions-grid" id="g2-sessions"></div>
+  </div>
+  <div class="gym-phase" id="gym-g3">
+    <div class="phase-meta">November → January &nbsp;·&nbsp; Wednesday only &nbsp;·&nbsp; Stop gym from 20 Jan</div>
+    <div class="sessions-grid" id="g3-sessions"></div>
+  </div>
+</div>
+
+<div class="view" id="view-progress">
+  <div class="prog-topbar">
+    <div class="prog-heading">PROGRESSION</div>
+    <button class="clear-btn" onclick="confirmClear()">Clear all data</button>
+  </div>
+  <div class="filter-row">
+    <button class="filter-btn active" onclick="filterProg(this,'all')">All</button>
+    <button class="filter-btn" onclick="filterProg(this,'g1')">Phase 1</button>
+    <button class="filter-btn" onclick="filterProg(this,'g2')">Phase 2</button>
+    <button class="filter-btn" onclick="filterProg(this,'g3')">Phase 3</button>
+  </div>
+  <div id="prog-content"></div>
+</div>
+
+<script>
+const gymData={
+  g1:{sessions:[
+    {name:'Session A',focus:'Knee Rehab · Lower Body · Core',dur:'60 min',sections:[
+      {title:'Warm-up',exercises:[{id:'bike-wu-a',name:'Bike erg or rowing machine',sets:'8 min',note:'Easy — loosen hips, knees, ankles'}]},
+      {title:'Knee Protocol',exercises:[
+        {id:'tke',name:'Terminal knee extensions (TKE)',sets:'3×15 ea',note:'Band around rack — feel the VMO fire'},
+        {id:'slpress',name:'Single-leg press',sets:'3×12 ea',note:'Light load, full range, 3-sec descent'},
+        {id:'stepup',name:'Step-ups onto box',sets:'3×12 ea',note:'Drive through heel, control the descent'},
+        {id:'wallsit',name:'Wall sit',sets:'3×45s',note:'90° hold — isometric VMO load'}
+      ]},
+      {title:'Glutes & Hips',exercises:[
+        {id:'glutebridge',name:'Barbell glute bridge',sets:'3×15',note:'Pause at top, drive hips fully'},
+        {id:'clamshell',name:'Clamshells with mini-band',sets:'3×20 ea',note:'Side-lying, band above knees'},
+        {id:'latband',name:'Lateral band walks',sets:'3×20 ea',note:'Stay low, controlled steps'}
+      ]},
+      {title:'Core',exercises:[
+        {id:'deadbug',name:'Dead bug',sets:'3×10 ea',note:'Lower back stays glued to floor'},
+        {id:'plank',name:'Plank',sets:'3×40s',note:'Elbows, neutral spine'},
+        {id:'pallof',name:'Pallof press',sets:'3×12 ea',note:'Cable machine, resist rotation'}
+      ]}
+    ]},
+    {name:'Session B',focus:'Upper Body · Paddle Prep · Core',dur:'60 min',sections:[
+      {title:'Warm-up',exercises:[{id:'row-wu-b',name:'Rowing machine',sets:'8 min',note:'Mirrors the kayak catch and pull'}]},
+      {title:'Pull / Paddle Strength',exercises:[
+        {id:'latpull',name:'Lat pulldown',sets:'4×12',note:'Wide grip, drive elbows down to ribs'},
+        {id:'cablerow',name:'Seated cable row',sets:'3×12',note:'Neutral grip, squeeze shoulder blades'},
+        {id:'dbrow',name:'Single-arm dumbbell row',sets:'3×12 ea',note:'Support on bench, full extension at bottom'},
+        {id:'facepull',name:'Face pulls',sets:'3×15',note:'Cable, elbows high — rotator cuff health'}
+      ]},
+      {title:'Push / Shoulder',exercises:[
+        {id:'dbpress',name:'Dumbbell shoulder press',sets:'3×12',note:'Seated, controlled tempo'},
+        {id:'pushup',name:'Push-ups',sets:'3×15',note:'Full range, pause at bottom'}
+      ]},
+      {title:'Rotational Core',exercises:[
+        {id:'woodchop',name:'Cable woodchop',sets:'3×12 ea',note:'Low to high — exact paddle stroke pattern'},
+        {id:'sideplank',name:'Side plank',sets:'3×35s ea',note:'Elbow, stack feet'},
+        {id:'hollow',name:'Hollow body hold',sets:'3×30s',note:'Arms extended, lower back pressed down'}
+      ]}
+    ]}
+  ]},
+  g2:{sessions:[
+    {name:'Session A',focus:'Lower Body Power · Knee Maintenance',dur:'70 min',sections:[
+      {title:'Warm-up',exercises:[{id:'bike-wu-a2',name:'Bike erg 3 min + TKE',sets:'8 min',note:'2×12 TKE each side before loading knees'}]},
+      {title:'Main Lifts',exercises:[
+        {id:'bss',name:'Bulgarian split squat',sets:'4×8 ea',note:'Rear foot elevated — primary knee strength driver'},
+        {id:'slrdl',name:'Single-leg Romanian deadlift',sets:'3×10 ea',note:'Dumbbell, hinge not squat'},
+        {id:'stepupdrive',name:'Step-up with knee drive',sets:'3×10 ea',note:'Weighted, drive knee above hip at top'}
+      ]},
+      {title:'Glutes',exercises:[
+        {id:'hipthrust',name:'Barbell hip thrust',sets:'4×12',note:'Go heavy — glutes are the engine for 195km'},
+        {id:'pullthrough',name:'Cable pull-through',sets:'3×15',note:'Hip hinge pattern, glute drive at top'}
+      ]},
+      {title:'Knee Maintenance · Always',exercises:[
+        {id:'tke2',name:'TKE — every session',sets:'2×15 ea',note:'Non-negotiable all through Phase 2'},
+        {id:'legext',name:'Leg extension (light)',sets:'2×15',note:'Full range, no pain — VMO isolation'}
+      ]},
+      {title:'Core',exercises:[{id:'plankvar',name:'Plank variations',sets:'3 sets',note:'Standard / side / RKC — 40s each'}]}
+    ]},
+    {name:'Session B',focus:'Pull Power · Rotational Core · Shoulders',dur:'70 min',sections:[
+      {title:'Warm-up',exercises:[{id:'row-int',name:'Rowing machine intervals',sets:'10 min',note:'4×1 min hard / 1 min easy'}]},
+      {title:'Pull Strength',exercises:[
+        {id:'pullup',name:'Weighted pull-ups / assisted',sets:'4×6–8',note:'Full hang, chin clears bar'},
+        {id:'bbrow',name:'Bent-over barbell row',sets:'4×10',note:'Hinge 45°, pull to lower chest'},
+        {id:'facepull2',name:'Face pulls',sets:'3×15',note:'Elbows high, external rotation'}
+      ]},
+      {title:'Shoulder / Push',exercises:[
+        {id:'arnold',name:'Arnold press',sets:'3×10',note:'Dumbbell, rotate on the way up'},
+        {id:'inclinedb',name:'Incline dumbbell press',sets:'3×10',note:''}
+      ]},
+      {title:'Rotational Core',exercises:[
+        {id:'woodchop2',name:'Cable woodchop (low to high)',sets:'4×12 ea',note:'Hip rotation — trains exact paddle muscles'},
+        {id:'landmine',name:'Landmine rotation',sets:'3×10 ea',note:'Barbell in corner, heavy arc sweep'},
+        {id:'copenplank',name:'Copenhagen plank',sets:'3×25s ea',note:'Top leg on bench — adductor strength'}
+      ]}
+    ]}
+  ]},
+  g3:{sessions:[
+    {name:'Combined',focus:'Full Body Maintenance · Wednesdays Only',dur:'50 min',sections:[
+      {title:'Warm-up',exercises:[{id:'bike-wu-g3',name:'Bike erg + TKE',sets:'6 min',note:'3 min easy + 1×12 TKE each leg'}]},
+      {title:'Lower Body',exercises:[
+        {id:'bss3',name:'Bulgarian split squat',sets:'2×8 ea',note:'Moderate weight — maintain, never max out'},
+        {id:'hipthrust3',name:'Barbell hip thrust',sets:'2×12',note:''},
+        {id:'tke3',name:'TKE — every session',sets:'2×15 ea',note:''}
+      ]},
+      {title:'Upper / Pull',exercises:[
+        {id:'pullup3',name:'Pull-ups or lat pulldown',sets:'3×8',note:'Maintain pulling strength for 70km kayak'},
+        {id:'cablerow3',name:'Seated cable row',sets:'2×12',note:''},
+        {id:'facepull3',name:'Face pulls',sets:'2×15',note:''}
+      ]},
+      {title:'Core',exercises:[
+        {id:'plank3',name:'Plank',sets:'3×40s',note:''},
+        {id:'woodchop3',name:'Cable woodchop',sets:'2×10 ea',note:'Keep the rotational pattern sharp'}
+      ]}
+    ]},
+    {name:'From 20 Jan',focus:'Home Only · No Gym',dur:'15 min',sections:[
+      {title:'Every Other Day at Home',exercises:[
+        {id:'homtke',name:'TKE with resistance band',sets:'2×15 ea',note:'Band to door frame — keep VMO primed'},
+        {id:'homebg',name:'Bodyweight glute bridges',sets:'2×20',note:'Before every ride and run in the taper'},
+        {id:'homclam',name:'Clamshells with band',sets:'2×15 ea',note:''}
+      ]}
+    ]}
+  ]}
+};
+
+// ── Storage ──────────────────────────────────────────────────────────────────
+// Uses localStorage so weights persist across page loads on GitHub Pages.
+// (The artifact used window.storage — localStorage is the standard browser equivalent.)
+
+const STORAGE_KEY = 'c2c-gym-weights-v1';
+
+function loadWeights(){
+  try{ return JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}'); }
+  catch(e){ return {}; }
+}
+
+function saveWeights(w){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(w)); }catch(e){}
+}
+
+let weights = loadWeights();
+
+function recordWeight(exId, phase, kg){
+  const key=`${phase}__${exId}`;
+  const now=new Date().toLocaleDateString('en-NZ',{day:'numeric',month:'short'});
+  if(!weights[key]) weights[key]=[];
+  const last=weights[key][weights[key].length-1];
+  if(last&&last.kg===kg&&last.date===now) return;
+  weights[key].push({kg, date:now, ts:Date.now()});
+  if(weights[key].length>50) weights[key]=weights[key].slice(-50);
+  saveWeights(weights);
+}
+
+function getLastWeight(exId,phase){
+  const h=weights[`${phase}__${exId}`];
+  return(h&&h.length)?h[h.length-1]:null;
+}
+function getHistory(exId,phase){ return weights[`${phase}__${exId}`]||[]; }
+
+// ── Navigation ───────────────────────────────────────────────────────────────
+
+function showView(btn,v,cls){
+  document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.top-btn').forEach(el=>el.classList.remove('active','prog-active'));
+  document.getElementById('view-'+v).classList.add('active');
+  btn.classList.add(cls);
+  if(v==='progress') renderProgress();
+}
+
+function showPhase(btn,id){
+  document.querySelectorAll('.gym-phase').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.phase-btn').forEach(el=>el.classList.remove('active'));
+  document.getElementById('gym-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── Build sessions ───────────────────────────────────────────────────────────
+
+function pillLabel(last){ return last ? `↑ ${last.kg}kg` : '+ weight'; }
+
+function buildSessions(){
+  ['g1','g2','g3'].forEach(phase=>{
+    const container=document.getElementById(`${phase}-sessions`);
+    if(!container) return;
+    container.innerHTML='';
+    gymData[phase].sessions.forEach(sess=>{
+      const card=document.createElement('div');
+      card.className='session-card';
+      let body='';
+      sess.sections.forEach(sec=>{
+        body+=`<div class="section-label">${sec.title}</div>`;
+        sec.exercises.forEach(ex=>{
+          const last=getLastWeight(ex.id,phase);
+          const hasVal=!!last;
+          body+=`<div class="ex-row">
+            <div class="ex-left">
+              <div class="ex-name">${ex.name}</div>
+              ${ex.note?`<div class="ex-note">${ex.note}</div>`:''}
+            </div>
+            <div class="ex-right">
+              <div class="ex-sets">${ex.sets}</div>
+              <div class="weight-pill${hasVal?' has-value':''}" id="pill-${phase}-${ex.id}"
+                onclick="activatePill('${phase}','${ex.id}')">
+                <span class="pill-label">${pillLabel(last)}</span>
+                <input class="pill-input" type="number" min="0" step="0.5" placeholder="kg"
+                  id="input-${phase}-${ex.id}"
+                  onblur="commitWeight('${phase}','${ex.id}',this)"
+                  onkeydown="if(event.key==='Enter'){this.blur();}if(event.key==='Escape'){cancelPill('${phase}','${ex.id}');}">
+                <span class="pill-unit">kg</span>
+              </div>
+            </div>
+          </div>`;
+        });
+      });
+      card.innerHTML=`
+        <div class="session-hdr">
+          <div>
+            <div class="session-name">${sess.name}</div>
+            <div class="session-focus">${sess.focus}</div>
+          </div>
+          <div class="session-dur">${sess.dur}</div>
+        </div>
+        <div class="session-body">${body}</div>`;
+      container.appendChild(card);
+    });
+  });
+}
+
+function activatePill(phase,exId){
+  const pill=document.getElementById(`pill-${phase}-${exId}`);
+  const input=document.getElementById(`input-${phase}-${exId}`);
+  if(pill.classList.contains('editing')) return;
+  const last=getLastWeight(exId,phase);
+  if(last) input.value=last.kg;
+  pill.classList.add('editing');
+  input.focus();
+  input.select();
+}
+
+function cancelPill(phase,exId){
+  document.getElementById(`pill-${phase}-${exId}`).classList.remove('editing');
+}
+
+function commitWeight(phase,exId,input){
+  const pill=document.getElementById(`pill-${phase}-${exId}`);
+  const kg=parseFloat(input.value);
+  if(!isNaN(kg)&&kg>0){
+    recordWeight(exId,phase,kg);
+    const label=pill.querySelector('.pill-label');
+    if(label) label.textContent=`↑ ${kg}kg`;
+    pill.classList.add('has-value');
+  }
+  pill.classList.remove('editing');
+}
+
+// ── Progression ──────────────────────────────────────────────────────────────
+
+let currentFilter='all';
+
+function filterProg(btn,filter){
+  currentFilter=filter;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProgress();
+}
+
+function confirmClear(){
+  if(confirm('Clear all logged weights? This cannot be undone.')) clearAll();
+}
+
+function clearAll(){
+  weights={};
+  saveWeights(weights);
+  buildSessions();
+  renderProgress();
+}
+
+function renderProgress(){
+  const container=document.getElementById('prog-content');
+  const phaseLabel={g1:'Phase 1',g2:'Phase 2',g3:'Phase 3'};
+  const phaseColor={g1:'var(--phase1)',g2:'var(--phase2)',g3:'var(--phase3)'};
+  const all=[];
+  ['g1','g2','g3'].forEach(phase=>{
+    gymData[phase].sessions.forEach(sess=>{
+      sess.sections.forEach(sec=>{
+        sec.exercises.forEach(ex=>{
+          const hist=getHistory(ex.id,phase);
+          if(hist.length) all.push({exId:ex.id,exName:ex.name,sets:ex.sets,phase,hist});
+        });
+      });
+    });
+  });
+  const filtered=currentFilter==='all'?all:all.filter(e=>e.phase===currentFilter);
+  if(!filtered.length){
+    container.innerHTML=`<div class="empty-state">No weights logged yet.<br>Head to Sessions and tap a + weight pill.</div>`;
+    return;
+  }
+  filtered.sort((a,b)=>(b.hist[b.hist.length-1].ts||0)-(a.hist[a.hist.length-1].ts||0));
+  container.innerHTML=`<div class="prog-list">${filtered.map(entry=>{
+    const maxKg=Math.max(...entry.hist.map(h=>h.kg));
+    const lastKg=entry.hist[entry.hist.length-1].kg;
+    const isPB=lastKg===maxKg&&entry.hist.length>1;
+    const rows=entry.hist.slice().reverse().slice(0,8).map(h=>{
+      const pct=maxKg>0?Math.round((h.kg/maxKg)*100):100;
+      const isMax=h.kg===maxKg;
+      return`<div class="prog-entry">
+        <span class="pe-date">${h.date}</span>
+        <span class="pe-kg">${h.kg}kg</span>
+        <div class="pe-bar-track"><div class="pe-bar-fill${isMax?' pb':''}" style="width:${pct}%"></div></div>
+        ${isMax&&entry.hist.length>1?'<span class="pe-pb">PB</span>':'<span class="pe-spacer"></span>'}
+      </div>`;
+    }).join('');
+    return`<div class="prog-card">
+      <div class="prog-card-top">
+        <div>
+          <div class="prog-ex-name">${entry.exName}</div>
+          <div class="prog-ex-meta">${entry.sets} &nbsp;·&nbsp; <span style="color:${phaseColor[entry.phase]}">${phaseLabel[entry.phase]}</span></div>
+        </div>
+        <div>
+          <div class="prog-best-val">${lastKg}kg${isPB?' ↑':''}</div>
+          <div class="prog-count">${entry.hist.length} session${entry.hist.length>1?'s':''}</div>
+        </div>
+      </div>
+      <div class="prog-entries">${rows}</div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+// ── Init ─────────────────────────────────────────────────────────────────────
+buildSessions();
+</script>
+</body>
+</html>
